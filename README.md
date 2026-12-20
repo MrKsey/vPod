@@ -134,7 +134,7 @@ The `CI` workflow runs Go tests, builds the AAR and the APKs and uploads them as
 ## Security
 
 - Passwords are stored only in EncryptedSharedPreferences (AES-256) backed by Android Keystore; `allowBackup=false`, and passwords are not written to Room, audit logs or logcat.
-- TLS: strict, TOFU pinning and legacy profiles per host; there is no global "accept all". A changed certificate produces `TLS_PIN_MISMATCH` with both fingerprints. Cleartext traffic is forbidden by the network security config.
+- TLS: strict, TOFU pinning and legacy profiles per host; there is no global "accept all". A changed certificate produces `TLS_PIN_MISMATCH` with both fingerprints. All connections are HTTPS-only: an `http://` address is accepted in the UI but is upgraded to `https://`, because the ESXi API works only over HTTPS, and the network security config forbids cleartext for the platform stack.
 - Management operations check host capabilities, require confirmation and are recorded in the audit log; a global read-only switch blocks them.
 - No analytics, no telemetry, no cloud backend: the app connects only to the hosts you add and to GitHub when you check for updates.
 
