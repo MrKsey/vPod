@@ -1,0 +1,49 @@
+# --- Secrets and signing ---
+keys/
+*.p12
+*.jks
+*.keystore
+local.properties
+CREDENTIALS.txt
+creds.txt
+.env
+# Local TOFU certificate pins
+.tofu/
+
+# --- Android / Gradle ---
+.gradle/
+build/
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+android/local.properties
+*.apk
+*.aab
+
+# The AAR is built from vspherecore by scripts/build-aar.sh and CI.
+/android/app/libs/*.aar
+
+# --- Go ---
+*.exe
+*.test
+*.out
+
+# --- Internal working notes, stage reports and PoC (not part of the published app) ---
+/poc/
+/testdata/
+/poc-report.md
+/docs/*
+!/docs/screenshots/
+!/docs/screenshots/**
+
+# --- Local helper scripts not used by the build ---
+/scripts/preview-icons.ps1
+/scripts/crop-icon-preview.ps1
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

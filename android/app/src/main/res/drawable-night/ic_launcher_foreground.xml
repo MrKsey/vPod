@@ -1,0 +1,31 @@
+<!-- Ночная версия варианта B: глубже фон, ярче грани и LED. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFDCE8F7"
+        android:pathData="M54,25L81,39.5L54,54L27,39.5Z" />
+    <path
+        android:fillColor="#FF3FE0D0"
+        android:pathData="M27,39.5L54,54L54,82L27,67.5Z" />
+    <path
+        android:fillColor="#FF1C3350"
+        android:pathData="M54,54L81,39.5L81,67.5L54,82Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,25L81,39.5L81,67.5L54,82L27,67.5L27,39.5Z"
+        android:strokeColor="#FF050A12"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,54L54,82M54,54L81,39.5M54,54L27,39.5"
+        android:strokeColor="#FF050A12"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FF5BF08A"
+        android:pathData="M70,63m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0Z" />
+</vector>

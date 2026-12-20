@@ -1,0 +1,4 @@
+# Keep text files LF in the repository and on checkout: the Go core and the
+# CI scripts are built on Linux.
+* text=auto eol=lf
+*.bat text eol=crlf

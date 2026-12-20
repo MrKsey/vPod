@@ -1,0 +1,82 @@
+<resources>
+    <!-- Этап 15: доработки дашборда хоста (плитки, Hardware, Network, лицензия, JSON). -->
+    <string name="tile_cpu_cores_threads">CPU cores / threads</string>
+    <string name="tile_nics">NICs phys / virt</string>
+    <string name="tile_datastores">Datastores</string>
+
+    <!-- Hardware и лицензия. -->
+    <string name="dashboard_hardware">Hardware</string>
+    <string name="hw_vendor">Vendor</string>
+    <string name="hw_model">Model</string>
+    <string name="hw_cpu_model">CPU model</string>
+    <string name="hw_cpu_mhz">CPU frequency</string>
+    <string name="hw_memory">Memory</string>
+    <string name="hw_license">License</string>
+    <string name="license_title">License details</string>
+    <string name="license_product_name">Product name</string>
+    <string name="license_product_version">Product version</string>
+    <string name="license_disabled_count">Disabled count</string>
+    <string name="license_feature">Feature</string>
+    <string name="license_edition">Edition</string>
+    <string name="license_is_free">Free license</string>
+    <string name="license_expires">Expires</string>
+    <string name="license_keys">License key</string>
+    <string name="license_never">Never</string>
+    <string name="license_yes">Yes</string>
+    <string name="license_no">No</string>
+    <string name="license_used_of">%1$s of %2$s</string>
+    <string name="license_unlimited">Unlimited</string>
+    <string name="license_units_used">Assigned units</string>
+    <string name="license_cost_unit">Unit</string>
+    <string name="license_features">Included features (%1$d)</string>
+    <string name="license_file_version">License file version</string>
+    <string name="license_source">Source</string>
+    <string name="license_source_soap">vSphere API (LicenseManager)</string>
+    <string name="license_source_ssh">SSH (vim-cmd vimsvc/license --show)</string>
+    <string name="license_feature_line">%1$s — %2$s</string>
+
+    <!-- Секция Network на дашборде. -->
+    <string name="dashboard_network">Network</string>
+    <string name="net_group_pnic">Physical adapters (PNIC)</string>
+    <string name="net_group_vnic">Virtual adapters (VNIC)</string>
+    <string name="net_group_vswitch">Virtual switches (vSwitch)</string>
+    <string name="net_link_speed_mbps">%1$d Mb/s</string>
+    <string name="net_mtu_value">MTU %1$d</string>
+    <string name="field_name">Name</string>
+    <string name="field_type">Type</string>
+    <string name="field_device">Device</string>
+    <string name="field_driver">Driver</string>
+    <string name="field_link_speed">Link speed</string>
+    <string name="field_mac">MAC address</string>
+    <string name="field_pci">PCI</string>
+    <string name="field_duplex">Duplex</string>
+    <string name="field_wol">Wake on LAN</string>
+    <string name="field_portgroup">Port group</string>
+    <string name="field_ip">IP address</string>
+    <string name="field_mtu">MTU</string>
+    <string name="field_dhcp">DHCP</string>
+    <string name="field_subnet">Subnet mask</string>
+    <string name="field_num_ports">Ports</string>
+    <string name="field_num_ports_available">Ports available</string>
+    <string name="field_uplinks">Uplinks</string>
+    <string name="field_portgroups">Port groups</string>
+    <string name="field_capacity">Capacity</string>
+    <string name="field_free">Free</string>
+    <string name="field_used">Used</string>
+    <string name="field_accessible">Accessible</string>
+
+    <!-- Хранилища. -->
+    <string name="datastore_inaccessible">Inaccessible</string>
+    <string name="datastore_inaccessible_line">Inaccessible · 0%</string>
+
+    <!-- Спарклайн сети и график сети (RX/TX). -->
+    <string name="spark_rx">RX</string>
+    <string name="spark_tx">TX</string>
+    <string name="graphs_net_received">Received</string>
+    <string name="graphs_net_transmitted">Transmitted</string>
+    <string name="graphs_net_selected">Received: %1$s · Transmitted: %2$s</string>
+
+    <!-- Сворачиваемый Result (JSON). -->
+    <string name="result_show_json">Show JSON</string>
+    <string name="result_hide_json">Hide JSON</string>
+</resources>

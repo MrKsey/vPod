@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Глобального «доверять всем» нет: cleartext запрещён, доверие только системным CA.
+     Соединение с ESXi идёт через Go-ядро (crypto/tls) со своими профилями strict/TOFU/legacy
+     и обязательным пином отпечатка; этот конфиг ограничивает платформенный стек. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

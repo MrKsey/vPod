@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Icons «show_chart» (Apache 2.0): кнопка «Графики». -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M3.5,18.49l6,-7.99 4,3.99L19.5,5.5l1.41,1.41 -7.5,9 -4,-3.99 -4.59,6.09z" />
+</vector>

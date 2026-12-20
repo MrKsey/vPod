@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common strings for the VM manage screen (stages 10-13). -->
+    <string name="vm_manage_title">Manage VM</string>
+    <string name="vm_manage_state_line">%1$s · %2$s</string>
+    <string name="vm_manage_running">Running: %1$s</string>
+    <string name="vm_manage_tab_power">Power</string>
+    <string name="vm_manage_tab_snapshots">Snapshots</string>
+    <string name="vm_manage_tab_config">Config</string>
+    <string name="vm_manage_tab_console">Console</string>
+    <string name="vm_manage_continue">Continue</string>
+    <string name="vm_manage_confirm">Confirm</string>
+    <string name="vm_manage_confirm_title">Confirm %1$s</string>
+    <string name="vm_manage_confirm_irreversible">This action cannot be undone.</string>
+    <string name="vm_manage_delete_cd">Delete</string>
+    <string name="vm_manage_section_status">Status</string>
+    <string name="vm_manage_section_actions">Actions</string>
+    <string name="vm_manage_field_power">Power state</string>
+    <string name="vm_manage_field_tools">VMware Tools</string>
+    <string name="vm_manage_task_title">Current task</string>
+    <string name="vm_manage_task_state">State: %1$s</string>
+    <string name="vm_manage_task_progress">Progress: %1$d%%</string>
+    <string name="vm_manage_task_duration">Duration: %1$d ms</string>
+
+    <!-- Power tab. -->
+    <string name="vm_power_btn_on">Power On</string>
+    <string name="vm_power_btn_suspend">Suspend</string>
+    <string name="vm_power_btn_off">Power Off</string>
+    <string name="vm_power_btn_reset">Reset</string>
+    <string name="vm_power_btn_shutdown">Shutdown Guest</string>
+    <string name="vm_power_btn_reboot">Reboot Guest</string>
+    <string name="vm_power_confirm_off_title">Power off virtual machine?</string>
+    <string name="vm_power_confirm_off_body">The VM will be powered off immediately. Unsaved data in the guest may be lost.</string>
+    <string name="vm_power_confirm_reset_title">Reset virtual machine?</string>
+    <string name="vm_power_confirm_reset_body">The VM will be reset immediately. Unsaved data in the guest may be lost.</string>
+    <string name="vm_power_confirm_shutdown_title">Shut down guest OS?</string>
+    <string name="vm_power_confirm_shutdown_body">Requires VMware Tools running in the guest.</string>
+    <string name="vm_power_confirm_reboot_title">Reboot guest OS?</string>
+    <string name="vm_power_confirm_reboot_body">Requires VMware Tools running in the guest.</string>
+
+    <!-- Snapshots tab. -->
+    <string name="vm_snap_create">Create snapshot</string>
+    <string name="vm_snap_create_title">Create snapshot</string>
+    <string name="vm_snap_field_name">Name</string>
+    <string name="vm_snap_field_description">Description</string>
+    <string name="vm_snap_opt_memory">Snapshot the virtual machine\'s memory</string>
+    <string name="vm_snap_opt_quiesce">Quiesce guest file system</string>
+    <string name="vm_snap_name_required">Name is required</string>
+    <string name="vm_snap_create_submit">Create</string>
+    <string name="vm_snap_empty">No snapshots</string>
+    <string name="vm_snap_refresh">Refresh</string>
+    <string name="vm_snap_current">current</string>
+    <string name="vm_snap_quiesced">quiesced</string>
+    <string name="vm_snap_meta_state">State: %1$s</string>
+    <string name="vm_snap_selected">Selected: %1$s</string>
+    <string name="vm_snap_none_selected">Select a snapshot to revert or remove.</string>
+    <string name="vm_snap_revert">Revert to snapshot</string>
+    <string name="vm_snap_remove">Remove snapshot</string>
+    <string name="vm_snap_remove_all">Remove all snapshots</string>
+    <string name="vm_snap_remove_children">Remove all child snapshots</string>
+    <string name="vm_snap_confirm_revert_title">Revert to snapshot?</string>
+    <string name="vm_snap_confirm_revert_body">The VM will be reverted to the selected snapshot. Current state and disks will be discarded.</string>
+    <string name="vm_snap_confirm_remove_title">Remove snapshot?</string>
+    <string name="vm_snap_confirm_remove_body">The snapshot will be deleted. This cannot be undone.</string>
+    <string name="vm_snap_confirm_remove_all_title">Remove all snapshots?</string>
+    <string name="vm_snap_confirm_remove_all_body">All snapshots of the VM will be deleted. This cannot be undone.</string>
+
+    <!-- Config tab. -->
+    <string name="vm_cfg_loading">Loading configuration…</string>
+    <string name="vm_cfg_section_summary">Configuration</string>
+    <string name="vm_cfg_field_vcpu">vCPU</string>
+    <string name="vm_cfg_field_memory">Memory MB</string>
+    <string name="vm_cfg_field_cpu_hot_add">CPU hot-add</string>
+    <string name="vm_cfg_field_mem_hot_add">Memory hot-add</string>
+    <string name="vm_cfg_field_guest">Guest OS</string>
+    <string name="vm_cfg_field_datastore">Datastore</string>
+    <string name="vm_cfg_datastore_line">%1$s · %2$s free of %3$s</string>
+    <string name="vm_cfg_yes">Yes</string>
+    <string name="vm_cfg_no">No</string>
+    <string name="vm_cfg_section_edit">CPU and memory</string>
+    <string name="vm_cfg_field_cpus">Num CPUs</string>
+    <string name="vm_cfg_apply">Apply</string>
+    <string name="vm_cfg_err_cpus">Num CPUs must be between 1 and 1024.</string>
+    <string name="vm_cfg_err_memory">Memory must be between 4 and 4194304 MB and a multiple of 4.</string>
+    <string name="vm_cfg_hot_add_warning">VM must be powered off to change CPU/memory without hot-add</string>
+    <string name="vm_cfg_section_extra">Extra config</string>
+    <string name="vm_cfg_extra_empty">No extra configuration entries</string>
+    <string name="vm_cfg_extra_key">Key</string>
+    <string name="vm_cfg_extra_value">Value</string>
+    <string name="vm_cfg_extra_add">Add</string>
+    <string name="vm_cfg_extra_apply">Apply extra config</string>
+    <string name="vm_cfg_extra_key_required">Key is required</string>
+    <string name="vm_cfg_section_devices">Devices</string>
+    <string name="vm_cfg_devices_empty">No devices</string>
+    <string name="vm_cfg_device_confirm_title">Remove device?</string>
+    <string name="vm_cfg_device_confirm_body">Device %1$s will be removed from the VM. This cannot be undone.</string>
+    <string name="vm_cfg_section_disk">Add disk</string>
+    <string name="vm_cfg_disk_capacity">Capacity GB</string>
+    <string name="vm_cfg_disk_thin">Thin provisioned</string>
+    <string name="vm_cfg_disk_datastore">Datastore</string>
+    <string name="vm_cfg_disk_add">Add disk</string>
+    <string name="vm_cfg_disk_err_capacity">Capacity must be between 1 and 60000 GB.</string>
+    <string name="vm_cfg_disk_err_datastore">Datastore is required.</string>
+    <string name="vm_cfg_disk_hint">Free space on %1$s: %2$s</string>
+
+    <!-- Console tab. -->
+    <string name="vm_console_section_screenshot">Screenshot</string>
+    <string name="vm_console_capture">Capture</string>
+    <string name="vm_console_auto">Auto refresh (3 s)</string>
+    <string name="vm_console_auto_hint">The screenshot is refreshed every 3 seconds while this screen is open.</string>
+    <string name="vm_console_no_screenshot">No screenshot captured yet.</string>
+    <string name="vm_console_screenshot_error">Screenshot error</string>
+    <string name="vm_console_screenshot_unsupported">VM screenshots are not supported by this ESXi host version. Use the Host Client web console.</string>
+    <string name="vm_console_screenshot_meta">%1$d×%2$d · %3$s</string>
+    <string name="vm_console_screenshot_invalid">Could not decode screenshot data.</string>
+    <string name="vm_console_screenshot_cd">Virtual machine screenshot</string>
+    <string name="vm_console_section_logs">vmware.log</string>
+    <string name="vm_console_logs_lines">Lines: %1$d</string>
+    <string name="vm_console_logs_refresh">Refresh</string>
+    <string name="vm_console_logs_truncated">Showing last %1$d lines</string>
+    <string name="vm_console_logs_empty">No log lines</string>
+    <string name="vm_console_logs_loading">Loading log…</string>
+    <string name="vm_console_logs_file">File: %1$s</string>
+    <string name="vm_console_logs_loaded">Loaded: %1$s</string>
+</resources>

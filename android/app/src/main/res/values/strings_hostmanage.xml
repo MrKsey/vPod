@@ -1,0 +1,176 @@
+<resources>
+    <!-- Этап 14: экран управления хостом и SSH-каналом. -->
+
+    <!-- Общее -->
+    <string name="host_manage_title">Host management</string>
+    <string name="host_manage_tab_power">Power</string>
+    <string name="host_manage_tab_services">Services</string>
+    <string name="host_manage_tab_network">Network</string>
+    <string name="host_manage_tab_system">System</string>
+    <string name="host_manage_tab_ssh">SSH</string>
+    <string name="host_manage_tab_logs">Logs</string>
+    <string name="host_manage_busy">Running: %1$s</string>
+    <string name="host_manage_message_close">Dismiss</string>
+
+    <!-- Power -->
+    <string name="host_power_maintenance_title">Maintenance mode</string>
+    <string name="host_power_in_maintenance">In maintenance mode</string>
+    <string name="host_power_not_in_maintenance">Not in maintenance mode</string>
+    <string name="host_power_maintenance_unknown">Maintenance mode state is unknown</string>
+    <string name="host_power_enter">Enter maintenance mode</string>
+    <string name="host_power_exit">Exit maintenance mode</string>
+    <string name="host_power_reboot">Reboot host</string>
+    <string name="host_power_shutdown">Shutdown host</string>
+    <string name="host_power_reboot_warning">The host will reboot. All running VMs will be affected. The host must be in maintenance mode.</string>
+    <string name="host_power_shutdown_warning">The host will be shut down. The host must be in maintenance mode.</string>
+    <string name="host_power_reboot_reason">Reason</string>
+    <string name="host_power_continue">Continue</string>
+    <string name="host_power_reboot_confirm_title">Confirm reboot</string>
+    <string name="host_power_shutdown_confirm_title">Confirm shutdown</string>
+    <string name="host_power_reboot_confirm_text">Reboot the host now? This is the second confirmation.</string>
+    <string name="host_power_shutdown_confirm_text">Shut down the host now? This is the second confirmation.</string>
+    <string name="host_power_task_title">Task</string>
+    <string name="host_power_task_action">Action: %1$s</string>
+    <string name="host_power_task_state">State: %1$s</string>
+    <string name="host_power_task_progress">Progress: %1$d%%</string>
+    <string name="host_power_task_duration">Duration: %1$d ms</string>
+    <string name="host_power_task_error">Error: %1$s</string>
+
+    <!-- Services -->
+    <string name="host_svc_load">Load services</string>
+    <string name="host_svc_not_loaded">Services are not loaded yet</string>
+    <string name="host_svc_empty">No services</string>
+    <string name="host_svc_id">ID: %1$s</string>
+    <string name="host_svc_toggle">Service state</string>
+
+    <!-- Network -->
+    <string name="host_net_vswitch_title">Add vSwitch</string>
+    <string name="host_net_vswitch_name">vSwitch name</string>
+    <string name="host_net_vswitch_add">Add vSwitch</string>
+    <string name="host_net_pg_title">Add portgroup</string>
+    <string name="host_net_pg_name">Portgroup name</string>
+    <string name="host_net_pg_vswitch">vSwitch name</string>
+    <string name="host_net_pg_vlan">VLAN ID (0..4094)</string>
+    <string name="host_net_pg_add">Add portgroup</string>
+    <string name="host_net_dns_title">Set DNS</string>
+    <string name="host_net_dns_host">Host name</string>
+    <string name="host_net_dns_domain">Domain name</string>
+    <string name="host_net_dns_servers">DNS servers (comma separated)</string>
+    <string name="host_net_dns_apply">Set DNS</string>
+    <string name="host_net_name_required">Name is required</string>
+    <string name="host_net_vlan_invalid">VLAN ID must be a number 0..4094</string>
+    <string name="host_net_dns_required">Enter a host name, domain name or DNS server</string>
+    <string name="host_net_dns_invalid">DNS servers are invalid</string>
+
+    <!-- System -->
+    <string name="host_sys_not_loaded">Not loaded yet — pull to refresh</string>
+    <string name="host_sys_ntp_title">NTP</string>
+    <string name="host_sys_ntp_enabled">Enable NTP</string>
+    <string name="host_sys_ntp_service">NTP service: %1$s</string>
+    <string name="host_sys_ntp_running">Running</string>
+    <string name="host_sys_ntp_stopped">Stopped</string>
+    <string name="host_sys_ntp_timezone">Time zone: %1$s</string>
+    <string name="host_sys_ntp_servers">NTP servers (comma separated)</string>
+    <string name="host_sys_ntp_apply">Apply NTP</string>
+    <string name="host_sys_ntp_required">At least one NTP server is required when NTP is enabled</string>
+    <string name="host_sys_account_title">Add local account</string>
+    <string name="host_sys_account_id">Account ID</string>
+    <string name="host_sys_account_password">Password</string>
+    <string name="host_sys_account_description">Description</string>
+    <string name="host_sys_account_add">Add account</string>
+    <string name="host_sys_account_required">Account ID and password are required</string>
+    <string name="host_sys_rescan_title">Storage</string>
+    <string name="host_sys_rescan">Rescan storage adapters</string>
+    <string name="host_sys_snmp_title">SNMP</string>
+    <string name="host_sys_snmp_enabled">Enable SNMP</string>
+    <string name="host_sys_snmp_port">Port: %1$d</string>
+    <string name="host_sys_snmp_targets">Trap targets</string>
+    <string name="host_sys_snmp_no_targets">No trap targets</string>
+    <string name="host_sys_snmp_target">Trap target</string>
+    <string name="host_sys_snmp_apply">Apply SNMP</string>
+
+    <!-- SSH -->
+    <string name="ssh_status_title">SSH status</string>
+    <string name="ssh_status_enabled">Enabled: %1$s</string>
+    <string name="ssh_status_reachable">Reachable: %1$s</string>
+    <string name="ssh_status_host_key">Host key SHA-256: %1$s</string>
+    <string name="ssh_status_timeout">Shell timeout: %1$s</string>
+    <string name="ssh_status_refresh">Refresh status</string>
+    <string name="ssh_yes">Yes</string>
+    <string name="ssh_no">No</string>
+    <string name="ssh_none">—</string>
+    <string name="ssh_commands_title">Whitelisted commands</string>
+    <string name="ssh_mutating">mutating</string>
+    <string name="ssh_run">Run</string>
+    <string name="ssh_param_required">%1$s is required</string>
+    <string name="ssh_param_invalid_number">%1$s must be a whole number</string>
+    <string name="ssh_param_mtu_range">MTU must be between 1500 and 9000</string>
+    <string name="ssh_param_vlan_range">VLAN must be between 0 and 4094</string>
+    <string name="ssh_param_delay_range">Delay must be between 5 and 600 seconds</string>
+    <string name="ssh_result_title">Result</string>
+    <string name="ssh_result_exit">Exit code: %1$d · %2$d ms</string>
+    <string name="ssh_result_empty">No output</string>
+    <string name="ssh_confirm_title">Confirm command</string>
+    <string name="ssh_confirm_text">Run mutating command %1$s? This changes the host configuration.</string>
+    <string name="ssh_confirm_reboot_text">Reboot the host over SSH? All running VMs will be affected.</string>
+    <string name="ssh_confirm_poweroff_text">Power off the host over SSH? All running VMs will be affected.</string>
+    <string name="ssh_confirm_continue">Continue</string>
+    <string name="ssh_confirm_run">Run command</string>
+    <string name="ssh_support_bundle_warning">Collecting a support bundle can take several minutes (up to 600 s).</string>
+    <string name="ssh_busy">Running command…</string>
+    <string name="ssh_cmd_license_show">License information</string>
+    <string name="ssh_cmd_version_get">ESXi version</string>
+    <string name="ssh_cmd_maintenance_get">Maintenance mode state</string>
+    <string name="ssh_cmd_account_list">Local accounts</string>
+    <string name="ssh_cmd_service_list">Services</string>
+    <string name="ssh_cmd_advanced_get">Advanced setting (get)</string>
+    <string name="ssh_cmd_nic_list">Network adapters</string>
+    <string name="ssh_cmd_firewall_list">Firewall rulesets</string>
+    <string name="ssh_cmd_ipmi_sdr_list">IPMI sensor list</string>
+    <string name="ssh_cmd_service_set">Set service state</string>
+    <string name="ssh_cmd_maintenance_enter">Enter maintenance mode</string>
+    <string name="ssh_cmd_maintenance_exit">Exit maintenance mode</string>
+    <string name="ssh_cmd_firewall_set">Set firewall ruleset</string>
+    <string name="ssh_cmd_vswitch_add">Add vSwitch</string>
+    <string name="ssh_cmd_portgroup_add">Add portgroup</string>
+    <string name="ssh_cmd_dns_add">Add DNS server</string>
+    <string name="ssh_cmd_dns_remove">Remove DNS server</string>
+    <string name="ssh_cmd_hostname_set">Set host name</string>
+    <string name="ssh_cmd_ntp_set">Enable/disable NTP</string>
+    <string name="ssh_cmd_ntp_server_add">Add NTP server</string>
+    <string name="ssh_cmd_account_add">Add local account</string>
+    <string name="ssh_cmd_advanced_set">Set advanced setting</string>
+    <string name="ssh_cmd_storage_rescan">Rescan storage adapters</string>
+    <string name="ssh_cmd_snmp_set">Enable/disable SNMP</string>
+    <string name="ssh_cmd_support_bundle">Generate support bundle</string>
+    <string name="ssh_cmd_shutdown_reboot">Reboot host (SSH)</string>
+    <string name="ssh_cmd_shutdown_poweroff">Power off host (SSH)</string>
+    <string name="ssh_param_format">Format (keyvalue, xml, csv)</string>
+    <string name="ssh_param_path">Path</string>
+    <string name="ssh_param_advanced_path">Path (e.g. /UserVars/ESXiShellInteractiveTimeOut)</string>
+    <string name="ssh_param_id">ID</string>
+    <string name="ssh_param_service_id">Service ID (TSM-SSH, TSM, ntpd, snmpd, hostd, vpxa, DCUI)</string>
+    <string name="ssh_param_enabled">Enabled</string>
+    <string name="ssh_param_allowed">Allowed</string>
+    <string name="ssh_param_name">Name</string>
+    <string name="ssh_param_mtu">MTU (optional, 1500..9000)</string>
+    <string name="ssh_param_vswitch">vSwitch</string>
+    <string name="ssh_param_vlan">VLAN (optional, 0..4094)</string>
+    <string name="ssh_param_server">Server</string>
+    <string name="ssh_param_host">Host name</string>
+    <string name="ssh_param_domain">Domain</string>
+    <string name="ssh_param_password">Password</string>
+    <string name="ssh_param_description">Description (optional)</string>
+    <string name="ssh_param_value">Value (integer)</string>
+    <string name="ssh_param_delay">Delay, seconds (5..600)</string>
+    <string name="ssh_param_reason">Reason</string>
+
+    <!-- Logs -->
+    <string name="host_logs_title">Log file</string>
+    <string name="host_logs_file_label">File: %1$s</string>
+    <string name="host_logs_lines">Lines</string>
+    <string name="host_logs_load">Load logs</string>
+    <string name="host_logs_loading">Loading logs…</string>
+    <string name="host_logs_empty">No log lines loaded</string>
+    <string name="host_logs_error">Log error: %1$s</string>
+</resources>

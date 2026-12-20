@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags-ignore: ["v*"]
+    # Documentation and other files that do not affect the app binary.
+    paths-ignore:
+      - "README.md"
+      - "README.ru.md"
+      - "CHANGELOG.md"
+      - "LICENSE"
+      - "docs/**"
+      - ".gitattributes"
+      - ".gitignore"
+      - "scripts/build-release.sh"
+      - "scripts/gen-keystore.sh"
+  pull_request:
+    paths-ignore:
+      - "README.md"
+      - "README.ru.md"
+      - "CHANGELOG.md"
+      - "LICENSE"
+      - "docs/**"
+      - ".gitattributes"
+      - ".gitignore"
+      - "scripts/build-release.sh"
+      - "scripts/gen-keystore.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GO_VERSION: "1.26.4"
+  NDK_VERSION: "27.0.12077973"
+  XMOBILE_VERSION: "v0.0.0-20261210021432-8278c22f72ca"
+  ANDROID_API: "26"
+  BUILD_TOOLS: "37.0.0"
+  COMPILE_SDK: "37.1"
+
+jobs:
+  build:
+    name: Go core, AAR and APKs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+          cache-dependency-path: vspherecore/go.sum
+
+      - name: Android SDK/NDK packages
+        run: |
+          # The runner has the SDK and cmdline-tools, but sdkmanager is not on
+          # PATH and android-actions/setup-android fails on the removed "tools"
+          # package, so the tool is located directly.
+          for dir in "$ANDROID_HOME"/cmdline-tools/*/bin; do
+            if [ -x "$dir/sdkmanager" ]; then export PATH="$dir:$PATH"; fi
+          done
+          command -v sdkmanager
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "ndk;${NDK_VERSION}" "build-tools;${BUILD_TOOLS}" "platforms;android-${COMPILE_SDK}" >/dev/null
+
+      - name: Install gomobile/gobind
+        run: |
+          go install golang.org/x/mobile/cmd/gomobile@${XMOBILE_VERSION}
+          go install golang.org/x/mobile/cmd/gobind@${XMOBILE_VERSION}
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Go unit tests
+        run: go test ./...
+        working-directory: vspherecore
+
+      - name: Build AAR (arm + arm64)
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/${NDK_VERSION}"
+          scripts/build-aar.sh
+
+      - name: JVM unit tests and release APKs
+        run: |
+          set -euo pipefail
+          cd android
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain
+
+      - name: Collect APKs and checksums
+        run: |
+          set -euo pipefail
+          version="$(grep -E '^versionName=' android/version.properties | cut -d= -f2 | tr -d '\r')"
+          mkdir -p dist
+          cp "android/app/build/outputs/apk/release/vpod-${version}-arm64-v8a.apk" dist/
+          cp "android/app/build/outputs/apk/release/vpod-${version}-armeabi-v7a.apk" dist/
+          cd dist
+          sha256sum ./* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vpod-apk
+          path: dist/
+          if-no-files-found: error
