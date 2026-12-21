@@ -162,7 +162,7 @@ fun DashboardScreen(
                         if (!state.online) {
                             OfflineBanner()
                         }
-                        if (state.busy) {
+                        if (state.busy || dash.connecting) {
                             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         }
                         HostHeaderCard(dash, state, viewModel)
@@ -278,18 +278,20 @@ private fun DashboardToolbar(
 /** Шапка дашборда: статус, версия+build, подключение, последний успех, мониторинг. */
 @Composable
 private fun HostHeaderCard(dash: DashboardUi, state: MainUiState, viewModel: MainViewModel) {
+    val status = dash.status.withConnecting(dash.connecting)
+    val statusColor = statusColor(status)
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
             Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                StatusDot(statusColor(dash.status))
+                StatusIndicator(status)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    statusLabel(dash.status, dash.errorCode),
+                    statusLabel(status, dash.errorCode),
                     style = MaterialTheme.typography.titleSmall,
-                    color = statusColor(dash.status),
+                    color = statusColor,
                     modifier = Modifier.weight(1f),
                 )
                 // Этап 15: отключение вынесено в шапку рядом со статусом.

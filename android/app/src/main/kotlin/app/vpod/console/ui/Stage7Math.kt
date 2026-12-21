@@ -38,6 +38,8 @@ data class VmDetailUi(
     val connected: Boolean = false,
     val stale: Boolean = false,
     val lastSuccessAt: Long? = null,
+    /** Идёт подключение к ESXi / первый опрос после подключения. */
+    val connecting: Boolean = false,
 ) {
     val isRunning: Boolean get() = powerState.equals("poweredOn", ignoreCase = true)
     val isSuspended: Boolean get() = powerState.equals("suspended", ignoreCase = true)
@@ -247,6 +249,7 @@ object Stage7Math {
         hostId: String,
         connected: Boolean,
         refreshing: Boolean,
+        connecting: Boolean = false,
     ): VmDetailUi = VmDetailUi(
         hostId = hostId,
         morId = data.morId,
@@ -276,6 +279,7 @@ object Stage7Math {
         connected = connected,
         stale = data.stale,
         lastSuccessAt = data.lastSuccessAt,
+        connecting = connecting,
     )
 
     fun toEventRowUi(e: EventRowData): EventRowUi = EventRowUi(

@@ -229,6 +229,9 @@ data class MainUiState(
     val showAboutScreen: Boolean = false,
     val update: UpdateUi = UpdateUi(),
     val updateCheckEnabled: Boolean = false,
+    // Хосты, для которых сейчас идёт подключение к ESXi (восстановление сессии
+    // или первый опрос после подключения) — UI показывает анимацию.
+    val connectingHosts: Set<String> = emptySet(),
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -248,6 +251,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var summaryTicker: Job? = null
     private var screenVisible = false
     private var restoring = false
+    // Хост, для которого ViewModel сейчас восстанавливает сессию (session.connect).
+    private var sessionConnectingHostId: String? = null
     // Мастер добавления: после успешного подключения перейти на дашборд.
     private var navigateAfterConnect = false
     // Редактирование подключения: сохранение после подтверждения нового сертификата (TOFU).
@@ -263,6 +268,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 val wasOffline = !state.online
                 if (state.online != online) state = state.copy(online = online)
                 if (online && wasOffline) onNetworkRestored()
+            }
+        }
+        // Подключение/первый опрос, который выполняет PollingService: показываем
+        // анимацию «Connecting to ESXi…» и обновляем экраны после его завершения.
+        viewModelScope.launch {
+            var prevService: String? = null
+            PollingService.connectingHostId.collect { id ->
+                if (id == prevService) return@collect
+                prevService = id
+                updateConnecting()
+                if (id == null && state.connectingHosts.isEmpty()) {
+                    loadHosts()
+                    val dashId = state.dashboard?.hostId
+                    if (dashId != null) {
+                        refreshSummary(dashId)
+                        loadDashboard(dashId)
+                    }
+                    state.vmDetail?.takeIf { it.found }?.let { loadVmDetail(it.hostId, it.morId) }
+                }
             }
         }
         viewModelScope.launch {
@@ -345,6 +369,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     // ------------------------------------------- этап 5: хосты и дашборд
 
+    /**
+     * Синхронизация флагов «идёт подключение» с UI-моделями: ViewModel
+     * (восстановление сессии) и PollingService (первый опрос после запуска).
+     */
+    private fun updateConnecting() {
+        val ids = buildSet {
+            sessionConnectingHostId?.let { add(it) }
+            PollingService.connectingHostId.value?.let { add(it) }
+        }
+        if (state.connectingHosts == ids) return
+        state = state.copy(
+            connectingHosts = ids,
+            hosts = state.hosts.map { it.copy(connecting = it.hostId in ids) },
+            dashboard = state.dashboard?.let { it.copy(connecting = it.hostId in ids) },
+            vmDetail = state.vmDetail?.let { it.copy(connecting = it.hostId in ids) },
+        )
+    }
+
     /** Карточки хостов из Room (лёгкие запросы, вызывается тикером и после действий). */
     private suspend fun loadHosts() {
         val list = runCatching { repo.hostOverviews() }.getOrElse { e ->
@@ -368,7 +410,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }.toMap()
         state = state.copy(
             hosts = list.map { o ->
-                DashboardMath.toHostCardUi(o, connected = connectedIds[o.host.id] == true)
+                DashboardMath.toHostCardUi(
+                    o,
+                    connected = connectedIds[o.host.id] == true,
+                    connecting = o.host.id in state.connectingHosts,
+                )
             },
         )
     }
@@ -662,6 +708,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             vmQuery = prev?.vmQuery ?: "",
             vmFilter = prev?.vmFilter ?: VmFilter.ALL,
             refreshing = prev?.refreshing ?: false,
+            connecting = hostId in state.connectingHosts,
         )
         state = state.copy(dashboard = ui, summary = summary)
     }
@@ -1056,6 +1103,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     loading = true,
                     name = prev?.name.orEmpty(),
                     refreshing = prev?.refreshing ?: false,
+                    connecting = hostId in state.connectingHosts,
                 ),
             )
             loadVmDetail(hostId, morId)
@@ -1081,6 +1129,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 hostId = hostId,
                 connected = state.connected && state.hostId == hostId,
                 refreshing = prev?.refreshing ?: false,
+                connecting = hostId in state.connectingHosts,
             ),
         )
     }
@@ -2683,6 +2732,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val hasPwd = runCatching { secure.hasPassword(hostKey) }.getOrDefault(false)
         if (!hasPwd) return
         restoring = true
+        sessionConnectingHostId = host.id
+        updateConnecting()
         try {
             val res = runCatching { engine.ensureSession(host) }.getOrNull() ?: return
             if (res.connected) {
@@ -2700,6 +2751,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             if (state.dashboard?.hostId == host.id) loadDashboard(host.id)
         } finally {
             restoring = false
+            sessionConnectingHostId = null
+            updateConnecting()
         }
     }
 

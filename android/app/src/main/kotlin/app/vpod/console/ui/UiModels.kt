@@ -12,7 +12,7 @@ import java.util.Locale
 import kotlin.math.abs
 
 /** Статус хоста на карточке списка «Хосты» (этап 5). */
-enum class HostStatus { OK, STALE, ERROR, DISCONNECTED, DISABLED, NO_DATA }
+enum class HostStatus { OK, STALE, ERROR, DISCONNECTED, DISABLED, NO_DATA, CONNECTING }
 
 /** Карточка хоста в списке «Хосты»: всё из Room (метрики — последние значения). */
 data class HostCardUi(
@@ -38,6 +38,8 @@ data class HostCardUi(
     // Этап 15: акцентный цвет карточки (индекс палитры 0..15, -1 — по умолчанию).
     val accentColor: Int = -1,
     val connected: Boolean = false,
+    /** Идёт подключение к ESXi / первый опрос после подключения (показывается анимацией). */
+    val connecting: Boolean = false,
 )
 
 /** Фильтр списка ВМ на дашборде. */
@@ -124,6 +126,8 @@ data class DashboardUi(
     val netTxSeries: List<SamplePoint> = emptyList(),
     val accentColor: Int = -1,
     val hasNetworkData: Boolean = false,
+    /** Идёт подключение к ESXi / первый опрос после подключения (показывается анимацией). */
+    val connecting: Boolean = false,
 )
 
 /**
@@ -139,9 +143,10 @@ object DashboardMath {
     }
 
     /**
-     * Статус хоста: отключён в БД → DISABLED; последняя попытка с ошибкой → ERROR;
-     * нет активной сессии (пользователь отключился) → DISCONNECTED;
+     * Базовый статус хоста: отключён в БД → DISABLED; последняя попытка с ошибкой →
+     * ERROR; нет активной сессии (пользователь отключился) → DISCONNECTED;
      * успехов ещё не было → NO_DATA; данные старше 3× интервала → STALE; иначе OK.
+     * Активное подключение показывается отдельно (HostCardUi.connecting / withConnecting).
      */
     fun statusOf(
         enabled: Boolean,
@@ -238,7 +243,11 @@ object DashboardMath {
     fun formatPct(value: Double?): String =
         if (value == null) "—" else "${String.format(Locale.US, "%.0f", value.coerceIn(0.0, 100.0))}%"
 
-    fun toHostCardUi(o: HostOverview, connected: Boolean = true): HostCardUi {
+    fun toHostCardUi(
+        o: HostOverview,
+        connected: Boolean = true,
+        connecting: Boolean = false,
+    ): HostCardUi {
         val h = o.host
         return HostCardUi(
             hostId = h.id,
@@ -268,6 +277,7 @@ object DashboardMath {
             enabled = h.enabled != 0,
             accentColor = h.accentColor,
             connected = connected,
+            connecting = connecting,
         )
     }
 
@@ -280,6 +290,7 @@ object DashboardMath {
         vmQuery: String = "",
         vmFilter: VmFilter = VmFilter.ALL,
         refreshing: Boolean = false,
+        connecting: Boolean = false,
     ): DashboardUi {
         val h = data.host
         if (h == null) {
@@ -369,6 +380,7 @@ object DashboardMath {
             hasNetworkData = data.networks.pnics.isNotEmpty() ||
                 data.networks.vnics.isNotEmpty() ||
                 data.networks.vswitches.isNotEmpty(),
+            connecting = connecting,
         )
     }
 

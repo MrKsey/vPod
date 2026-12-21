@@ -96,6 +96,7 @@
     <string name="btn_add_host">Add host</string>
     <string name="host_status_ok">Online</string>
     <string name="host_status_stale">Data stale</string>
+    <string name="host_status_connecting">Connecting to ESXi…</string>
     <string name="host_status_error">Error: %1$s</string>
     <string name="host_status_disconnected">Disconnected</string>
     <string name="host_status_disabled">Disabled</string>

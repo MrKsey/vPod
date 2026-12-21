@@ -4,6 +4,13 @@ All notable changes to vPod are documented here. The format is based on [Keep a 
 
 The release workflow publishes the section of the tag as the GitHub release body, so every release has a short human-readable summary of what changed. Keep each bullet on a single line: GitHub turns every newline in a release body into a hard break, so a wrapped bullet would render as a narrow column instead of using the full width.
 
+## [1.2.4] — 2026-12-21
+
+### Added
+
+- **Connecting to ESXi is now shown with an animation.** While the app restores a session or runs the first full poll after opening a host, host cards, the host dashboard and the VM card show an animated spinner with "Connecting to ESXi…" instead of "Data stale", and the dashboard also shows a progress bar.
+- **Screens refresh when connecting finishes.** Host cards, the dashboard and the VM card reload automatically as soon as the initial connection and poll complete.
+
 ## [1.2.3] — 2026-12-20
 
 ### Fixed

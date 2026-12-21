@@ -18,6 +18,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -82,6 +85,7 @@ class PollingService : Service() {
 
     override fun onDestroy() {
         running = false
+        if (_connectingHostId.value == hostId) _connectingHostId.value = null
         job?.cancel()
         scope.cancel()
         super.onDestroy()
@@ -96,37 +100,46 @@ class PollingService : Service() {
         val repo = MonitorRepository.create(this)
         val engine = PollingEngine(repo, SecureStore(this))
         var lastFullAt = 0L
-        while (scope.isActive) {
-            val now = System.currentTimeMillis()
-            val host = runCatching { repo.getHost(hostId) }.getOrNull()
-            if (host == null || host.enabled == 0) break
-            val poll = runCatching { repo.getPollState(hostId) }.getOrNull()
-            val backoff = poll?.backoffUntil ?: 0L
-            if (now >= backoff) {
-                val intervalMs = host.pollIntervalSec.coerceAtLeast(10) * 1000L
-                val fast = lastFullAt > 0L && now - lastFullAt < intervalMs
-                val outcome = runCatching { engine.poll(hostId, fast = fast) }.getOrNull()
-                // Этап 8: локальная оценка алертов после каждого опроса (включая
-                // неуспешный — для правила «Host unreachable»).
-                runCatching { AlertNotifier.process(this, hostId) }
-                if (!fast) lastFullAt = System.currentTimeMillis()
-                if (outcome != null) {
-                    val text = if (outcome.ok) {
-                        getString(R.string.notif_monitoring_ok, timeText(outcome.collectedAtMs))
-                    } else {
-                        getString(
-                            R.string.notif_monitoring_error,
-                            outcome.errorCode ?: "—",
-                            timeText(outcome.collectedAtMs),
-                        )
-                    }
-                    if (text != lastText) {
-                        lastText = text
-                        runCatching { VpodNotifications.notifyMonitoring(this, text) }
+        try {
+            while (scope.isActive) {
+                val now = System.currentTimeMillis()
+                val host = runCatching { repo.getHost(hostId) }.getOrNull()
+                if (host == null || host.enabled == 0) break
+                val poll = runCatching { repo.getPollState(hostId) }.getOrNull()
+                val backoff = poll?.backoffUntil ?: 0L
+                if (now >= backoff) {
+                    val intervalMs = host.pollIntervalSec.coerceAtLeast(10) * 1000L
+                    val fast = lastFullAt > 0L && now - lastFullAt < intervalMs
+                    // Первый цикл после запуска сервиса — это подключение к ESXi
+                    // и первичный сбор данных; UI показывает «Connecting to ESXi…».
+                    val first = lastFullAt == 0L
+                    if (first) _connectingHostId.value = hostId
+                    val outcome = runCatching { engine.poll(hostId, fast = fast) }.getOrNull()
+                    if (first) _connectingHostId.value = null
+                    // Этап 8: локальная оценка алертов после каждого опроса (включая
+                    // неуспешный — для правила «Host unreachable»).
+                    runCatching { AlertNotifier.process(this, hostId) }
+                    if (!fast) lastFullAt = System.currentTimeMillis()
+                    if (outcome != null) {
+                        val text = if (outcome.ok) {
+                            getString(R.string.notif_monitoring_ok, timeText(outcome.collectedAtMs))
+                        } else {
+                            getString(
+                                R.string.notif_monitoring_error,
+                                outcome.errorCode ?: "—",
+                                timeText(outcome.collectedAtMs),
+                            )
+                        }
+                        if (text != lastText) {
+                            lastText = text
+                            runCatching { VpodNotifications.notifyMonitoring(this, text) }
+                        }
                     }
                 }
+                delay(MonitorPolicy.fastTickIntervalMs())
             }
-            delay(MonitorPolicy.fastTickIntervalMs())
+        } finally {
+            if (_connectingHostId.value == hostId) _connectingHostId.value = null
         }
         stopSelf()
     }
@@ -142,6 +155,14 @@ class PollingService : Service() {
         @Volatile
         var running: Boolean = false
             private set
+
+        private val _connectingHostId = MutableStateFlow<String?>(null)
+
+        /**
+         * Хост, для которого сервис сейчас подключается к ESXi и выполняет
+         * первый (полный) опрос. UI показывает для него анимацию подключения.
+         */
+        val connectingHostId: StateFlow<String?> = _connectingHostId.asStateFlow()
 
         fun start(context: Context, hostId: String) {
             val app = context.applicationContext

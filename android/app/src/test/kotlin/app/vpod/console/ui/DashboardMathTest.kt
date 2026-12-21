@@ -44,6 +44,18 @@ class DashboardMathTest {
         assertEquals(HostStatus.ERROR, DashboardMath.statusOf(true, "AUTH_FAILED", false, true, connected = false))
     }
 
+    @Test
+    fun connecting_overridesDisplayStatusExceptDisabled() {
+        // Во время подключения показываем CONNECTING вместо stale/disconnected/no data.
+        assertEquals(HostStatus.CONNECTING, HostStatus.STALE.withConnecting(true))
+        assertEquals(HostStatus.CONNECTING, HostStatus.DISCONNECTED.withConnecting(true))
+        assertEquals(HostStatus.CONNECTING, HostStatus.NO_DATA.withConnecting(true))
+        // Без активного подключения статус не меняется.
+        assertEquals(HostStatus.STALE, HostStatus.STALE.withConnecting(false))
+        // Отключённый в БД хост остаётся Disabled.
+        assertEquals(HostStatus.DISABLED, HostStatus.DISABLED.withConnecting(true))
+    }
+
     // ------------------------------------------------------------- заголовок
 
     @Test

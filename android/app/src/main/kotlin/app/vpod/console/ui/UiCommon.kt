@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,8 +86,13 @@ fun statusColor(status: HostStatus): Color {
         HostStatus.OK -> green
         HostStatus.STALE, HostStatus.NO_DATA -> orange
         HostStatus.ERROR, HostStatus.DISCONNECTED, HostStatus.DISABLED -> red
+        HostStatus.CONNECTING -> MaterialTheme.colorScheme.primary
     }
 }
+
+/** Статус с учётом активного подключения: отключённый хост остаётся Disabled. */
+fun HostStatus.withConnecting(connecting: Boolean): HostStatus =
+    if (connecting && this != HostStatus.DISABLED) HostStatus.CONNECTING else this
 
 /** Подпись статуса хоста (локаль пользователя). */
 @Composable
@@ -97,6 +103,7 @@ fun statusLabel(status: HostStatus, errorCode: String? = null): String = when (s
     HostStatus.DISCONNECTED -> stringResource(R.string.host_status_disconnected)
     HostStatus.DISABLED -> stringResource(R.string.host_status_disabled)
     HostStatus.NO_DATA -> stringResource(R.string.host_status_nodata)
+    HostStatus.CONNECTING -> stringResource(R.string.host_status_connecting)
 }
 
 /** Цветная точка статуса. */
@@ -108,6 +115,20 @@ fun StatusDot(color: Color, modifier: Modifier = Modifier) {
             .clip(CircleShape)
             .background(color),
     )
+}
+
+/** Индикатор статуса: для CONNECTING — анимированный спиннер вместо точки. */
+@Composable
+fun StatusIndicator(status: HostStatus, modifier: Modifier = Modifier) {
+    if (status == HostStatus.CONNECTING) {
+        CircularProgressIndicator(
+            modifier = modifier.size(14.dp),
+            strokeWidth = 2.dp,
+            color = statusColor(status),
+        )
+    } else {
+        StatusDot(statusColor(status), modifier)
+    }
 }
 
 /** Аптайм в локализованной строке (дни/часы/минуты); «—» без данных. */

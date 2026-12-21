@@ -272,7 +272,8 @@ private fun HostCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val color = statusColor(card.status)
+    val status = card.status.withConnecting(card.connecting)
+    val color = statusColor(status)
     val accent = accentColorFor(card.accentColor)
     ElevatedCard(
         onClick = onClick,
@@ -288,7 +289,7 @@ private fun HostCard(
             )
             Column(Modifier.padding(16.dp).weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    StatusDot(color)
+                    StatusIndicator(status)
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
@@ -340,9 +341,9 @@ private fun HostCard(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Spacer(Modifier.height(2.dp))
-                // Статус: зелёный/оранжевый/красный.
+                // Статус: зелёный/оранжевый/красный/акцентный (подключение).
                 Text(
-                    statusLabel(card.status, card.errorCode),
+                    statusLabel(status, card.errorCode),
                     style = MaterialTheme.typography.labelLarge,
                     color = color,
                 )

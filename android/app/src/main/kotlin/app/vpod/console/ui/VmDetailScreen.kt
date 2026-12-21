@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -198,7 +199,21 @@ private fun VmHeaderCard(vm: VmDetailUi) {
                 Spacer(Modifier.width(8.dp))
                 Text(vmPowerLabel(vm), style = MaterialTheme.typography.labelLarge, color = color)
             }
-            if (vm.stale) {
+            if (vm.connecting) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(12.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        stringResource(R.string.host_status_connecting),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            } else if (vm.stale) {
                 Text(
                     stringResource(R.string.host_status_stale),
                     style = MaterialTheme.typography.bodySmall,
